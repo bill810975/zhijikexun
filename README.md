@@ -22,6 +22,29 @@
 
 ## 安装
 
+### 让 agent 帮你安装（复制下面这段发给它）
+
+```text
+请帮我安装「智迹可循」DSH skill。
+
+仓库：https://github.com/bill810975/zhijikexun
+
+安装说明：
+1. 这是一个 DSH skill，不是 npm 包，也不是 DSH 插件。仓库根目录就是 skill 根目录，入口是根目录的 SKILL.md；references/ 和 scripts/ 都是它自带的资源。不需要 cherry-pick，也没有需要另外安装的组件、依赖或构建步骤（不用 npm install）。只安装这一个 skill，不要把仓库拷进我的业务源码目录，也不要改 DSH 的其它配置。
+2. 安装位置二选一：
+   - 仅当前项目可用（优先）：<项目根>/.dsh/skills/zhijikexun/
+   - 所有项目可用：$DSH_HOME/skills/zhijikexun/（在 DSH 里用 echo "$DSH_HOME" 查看；没有设置时一般是 ~/.dsh/skills/zhijikexun/）
+   不确定选哪个就先问我。
+3. 目标目录不存在时，创建父目录并执行：
+   git clone --depth 1 https://github.com/bill810975/zhijikexun.git <目标目录>
+   如果目标已存在，不要覆盖：先告诉我它是不是已经安装过，并问我要不要用 git -C <目标目录> pull --ff-only 更新。
+4. 完成后确认 <目标目录>/SKILL.md 存在，且开头的 frontmatter 里 name: zhijikexun。告诉我安装到了哪里、选的是项目级还是用户级、是否需要新开 DSH 会话。不要执行这个 skill 的内容。
+
+如果我的 DSH 还没装，请先告诉我，不要擅自安装 DSH。
+```
+
+### 手动安装
+
 本目录本身就是一个 DSH skill（`SKILL.md` 是入口）。
 
 1. **项目内安装（推荐先试用）**：把整个 `zhijikexun/` 文件夹放到当前项目的
